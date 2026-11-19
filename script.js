@@ -38,6 +38,32 @@ const games = [
         featured: true
     },
     {
+        title: '火柴人向前冲',
+        en: 'STICKMAN RUN',
+        genre: 'casual',
+        genreLabel: '物理跑步实验',
+        desc: '边跑边调关节角度与摆幅，创造离谱却有效的跑姿。倒立、爬行或翻滚，在 75 秒内尽可能向前冲。',
+        facts: ['关节调节', '物理模拟', '75 秒挑战'],
+        url: 'https://www.bilibili.com/toy/jEAjzbsdO0QaRr4d/index.html',
+        cta: '开跑试试',
+        scene: 'runner',
+        accent: 'var(--hot)',
+        isNew: true
+    },
+    {
+        title: '百变怪电子捏捏',
+        en: 'DITTO SQUISHY',
+        genre: 'casual',
+        genreLabel: '软体解压互动',
+        desc: '捏一捏、拉一拉，松手看百变怪软软回弹。调整手感、绘制自己的造型，并分享图片或捏捏视频。',
+        facts: ['软体回弹', '自定义造型', '手感调节'],
+        url: 'https://www.bilibili.com/toy/DittoSquishy/index.html',
+        cta: '捏捏看',
+        scene: 'ditto',
+        accent: 'var(--violet)',
+        isNew: true
+    },
+    {
         title: '双人棋类游戏必胜的秘密',
         en: 'THE LOGIC OF WINNING',
         genre: 'strategy',
@@ -108,7 +134,7 @@ const games = [
         genreLabel: '连线解谜',
         desc: '包括数连、数回、数桥与珍珠等十二种经典连线谜题，共一百关，难度逐章递进。',
         facts: ['100 关', '12 种谜题'],
-        url: 'https://intersection98.github.io/linkpuzzlegame/',
+        url: 'https://www.bilibili.com/toy/Zk2T1Us6rjnihvTJ/index.html',
         cta: '挑战关卡',
         scene: 'link',
         accent: 'var(--sun)'
@@ -254,6 +280,51 @@ const vibeCodingProjects = [
 // Portfolio Projects
 const portfolioProjects = [
     // 游戏设计与开发
+    {
+        id: 'p27',
+        title: '百变怪电子捏捏：一分钟纯享版',
+        description: '软体捏捏、拉伸与回弹的纯享演示，积攒弹力解锁更多变形，也能绘制并分享自己的造型。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117641872218984&bvid=BV1sjsb6HEaN&cid=43734077081&p=1',
+        tags: ['Soft Body', 'Interactive', 'BilibiliToy'],
+        category: 'game-design',
+        date: '2026-11-19'
+    },
+    {
+        id: 'p26',
+        title: '我做了个百变怪电子捏捏',
+        description: '可自定义造型与精细调节手感的解压互动，支持多种软体预设，以及图片和捏捏视频分享。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117620615419322&bvid=BV1GUsH6jEXJ&cid=43631314531&p=1',
+        tags: ['Soft Body', 'Customization', 'BilibiliToy'],
+        category: 'game-design',
+        date: '2026-11-15'
+    },
+    {
+        id: 'p25',
+        title: '这么离谱的姿势，也能跑到终点？',
+        description: '火柴人向前冲：实时调节关节角度与摆幅，在物理模拟中尝试倒立、爬行和翻滚等跑姿，挑战 75 秒冲刺。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117612528800089&bvid=BV1PoWC64ESE&cid=43587666597&p=1',
+        tags: ['Physics', 'Procedural Motion', 'BilibiliToy'],
+        category: 'game-design',
+        date: '2026-11-14'
+    },
+    {
+        id: 'p24',
+        title: '傅立叶变换如何画出奶蛙？',
+        description: '从一笔画路径出发，用反向旋转与取平均找到隐藏的旋转圆，配合 Toy 亲手理解傅立叶变换的描线过程。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117607244043754&bvid=BV1vJWv6SEFf&cid=43561323176&p=1',
+        tags: ['Fourier Transform', 'Math', 'Visualization'],
+        category: 'creative-tools',
+        date: '2026-11-13'
+    },
+    {
+        id: 'p23',
+        title: 'Fable 5.2 创造的埃舍尔奇幻世界',
+        description: '用 GLSL Shader 致敬埃舍尔的《天与水》《圆极限》与《画廊》，将数学、视错觉与悖论空间变成动态视觉。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117602999538053&bvid=BV1SmWR6AEyr&cid=43543168106&p=1',
+        tags: ['Fable 5.2', 'GLSL', 'Escher'],
+        category: 'aigc',
+        date: '2026-11-12'
+    },
     {
         id: 'p22',
         title: '挪挪动物园实况与游戏设计',
@@ -639,6 +710,11 @@ const blogEntries = [
 
 // Bilibili cover images, keyed by bvid (files under i0.hdslb.com/bfs/archive/)
 const covers = {
+    BV1SmWR6AEyr: '3aa95a5d53f4a920a1aae28cfa43910ead1711e4.jpg',
+    BV1vJWv6SEFf: 'b1009e5b0b23da626df96de149a01ee6884dc1cf.jpg',
+    BV1PoWC64ESE: 'c9a4ad19c3559f62ec868c865c27d89c85460648.jpg',
+    BV1GUsH6jEXJ: '980feb534dabdaeeff2a406b77aebab3b3258c0d.jpg',
+    BV1sjsb6HEaN: 'a89865185bd8f9f62b9736d31f955f9f3b135cc3.jpg',
     BV1en4g6XEmo: '276abc1522bb68e17dc8533fe05399d97978c31e.jpg',
     BV1ry4h6oEpP: '4074210d7e94422b1226b508cd7ad21e79d62e56.jpg',
     BV16A4662E36: '79e5b1ab286dded779997d039975b344c1bf0bc8.jpg',
@@ -1500,6 +1576,77 @@ function hud(ctx, w, h, left, right, color = PAL.ink) {
 }
 
 const SCENES = {
+    /* 火柴人向前冲 — joint-driven stride on a scrolling track */
+    runner: {
+        draw(ctx, w, h, t) {
+            screenBg(ctx, w, h);
+            const u = Math.min(w, h), ground = h * .76, phase = t * 5;
+            ctx.strokeStyle = PAL.dim2; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, ground); ctx.lineTo(w, ground); ctx.stroke();
+            ctx.fillStyle = PAL.sun;
+            for (let x = -(t * 45 % 70); x < w; x += 70) ctx.fillRect(x, ground + 10, 24, 3);
+            const hip = [w * .45, ground - u * .24 + Math.sin(phase * 2) * u * .015];
+            const shoulder = [hip[0] + u * .035, hip[1] - u * .19];
+            const joint = (point, angle, length) => [
+                point[0] + Math.sin(angle) * length, point[1] + Math.cos(angle) * length
+            ];
+            ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = u * .026;
+            const bone = (a, b, color) => {
+                ctx.strokeStyle = color; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+            };
+            for (const side of [-1, 1]) {
+                const swing = Math.sin(phase + (side < 0 ? Math.PI : 0));
+                const knee = joint(hip, swing * .65, u * .14);
+                const foot = joint(knee, swing * .35 - .35, u * .13);
+                foot[1] = Math.min(ground - 2, foot[1]);
+                const elbow = joint(shoulder, -swing * .8, u * .1);
+                const hand = joint(elbow, -.8 - swing * .5, u * .09);
+                bone(hip, knee, side < 0 ? PAL.dim2 : PAL.hot);
+                bone(knee, foot, side < 0 ? PAL.dim2 : PAL.hot);
+                bone(shoulder, elbow, side < 0 ? PAL.dim2 : PAL.ink);
+                bone(elbow, hand, side < 0 ? PAL.dim2 : PAL.ink);
+            }
+            bone(hip, shoulder, PAL.ink);
+            ctx.fillStyle = PAL.ink;
+            ctx.beginPath(); ctx.arc(shoulder[0], shoulder[1] - u * .075, u * .045, 0, Math.PI * 2); ctx.fill();
+            hud(ctx, w, h, 'STICKMAN RUN', 'JOINT CONTROL');
+        }
+    },
+
+    /* 百变怪 — a soft silhouette compresses, stretches and recovers */
+    ditto: {
+        draw(ctx, w, h, t) {
+            screenBg(ctx, w, h);
+            const u = Math.min(w, h), p = t % 5;
+            const press = ease(seg(p, .8, 1.8)) * (1 - ease(seg(p, 2.2, 3.2)));
+            const rebound = p > 3.2 ? Math.sin((p - 3.2) * 13) * Math.exp(-(p - 3.2) * 4) * .07 : 0;
+            const sx = 1 + press * .28 - rebound, sy = 1 - press * .32 + rebound;
+            ctx.fillStyle = PAL.dim; ctx.beginPath();
+            ctx.ellipse(w / 2, h * .78, u * .3, u * .035, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.save(); ctx.translate(w / 2, h * .76); ctx.scale(sx, sy);
+            ctx.fillStyle = PAL.violet; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-u * .3, 0);
+            ctx.bezierCurveTo(-u * .39, -u * .1, -u * .18, -u * .18, -u * .23, -u * .34);
+            ctx.bezierCurveTo(-u * .3, -u * .56, -u * .1, -u * .48, -u * .04, -u * .4);
+            ctx.bezierCurveTo(u * .07, -u * .29, u * .08, -u * .54, u * .22, -u * .46);
+            ctx.bezierCurveTo(u * .32, -u * .41, u * .2, -u * .26, u * .28, -u * .18);
+            ctx.bezierCurveTo(u * .46, -u * .04, u * .37, u * .045, u * .17, 0);
+            ctx.quadraticCurveTo(0, -u * .025, -u * .16, 0);
+            ctx.quadraticCurveTo(-u * .24, u * .035, -u * .3, 0);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = PAL.bg;
+            for (const side of [-1, 1]) {
+                ctx.beginPath(); ctx.arc(side * u * .08, -u * .24, u * .013, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.strokeStyle = PAL.bg; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(-u * .08, -u * .18);
+            ctx.quadraticCurveTo(0, -u * .12, u * .08, -u * .18); ctx.stroke();
+            ctx.restore();
+            hud(ctx, w, h, 'DITTO SQUISHY', press > .05 ? 'SQUISH!' : 'SOFT & SPRINGY');
+        }
+    },
+
     /* 幕间回响 — illustrative film tickets, gathered into a collage */
     frames: {
         draw(ctx, w, h, t) {
