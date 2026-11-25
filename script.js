@@ -38,6 +38,32 @@ const games = [
         featured: true
     },
     {
+        title: '小跳蛙！',
+        en: 'LEAP FROG',
+        genre: 'casual',
+        genreLabel: '节奏模仿音游',
+        desc: '左边的青蛙先跳，右边的青蛙跟上。听清节奏，点击屏幕或按空格复现跳跃，跟着《小跳蛙》一起演出。',
+        facts: ['节奏模仿', '单键操作', '池塘演出'],
+        url: 'https://www.bilibili.com/toy/leapfog/index.html',
+        cta: '一起跳',
+        scene: 'frog',
+        accent: 'var(--acid)',
+        isNew: true
+    },
+    {
+        title: '算法地盘大作战',
+        en: 'ALGORITHM TURF WARS',
+        genre: 'strategy',
+        genreLabel: '算法领地对抗',
+        desc: '选颜色、算法与出生地，看四方自动争夺随机战场。守住补给线、抢占资源塔，还能拼装规则或编写自己的算法。',
+        facts: ['12 种策略', '自定义算法', '战报与回放'],
+        url: 'https://www.bilibili.com/toy/algorithmturfwars/index.html',
+        cta: '部署算法',
+        scene: 'turf',
+        accent: 'var(--cyan)',
+        isNew: true
+    },
+    {
         title: '火柴人向前冲',
         en: 'STICKMAN RUN',
         genre: 'casual',
@@ -280,6 +306,24 @@ const vibeCodingProjects = [
 // Portfolio Projects
 const portfolioProjects = [
     // 游戏设计与开发
+    {
+        id: 'p29',
+        title: '我把小跳蛙做成了节奏音游',
+        description: '听左边青蛙的示范，用点击或空格让右边青蛙模仿跳跃节奏，跟着《小跳蛙》在池塘里一起演出。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117675443360192&bvid=BV1Y3yBzsEY3&cid=43905319110&p=1',
+        tags: ['Rhythm Game', 'Music', 'BilibiliToy'],
+        category: 'game-design',
+        date: '2026-11-25'
+    },
+    {
+        id: 'p28',
+        title: '12 种算法抢地盘大作战，谁是最强者',
+        description: '把 BFS、DFS、A* 等算法变成四方领地争夺。选择起点、观察补给与资源博弈，也能编写自定义策略并导出战报和回放。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117647995836638&bvid=BV1wmyWzeE3W&cid=43764026621&p=1',
+        tags: ['Algorithms', 'Strategy', 'BilibiliToy'],
+        category: 'game-design',
+        date: '2026-11-20'
+    },
     {
         id: 'p27',
         title: '百变怪电子捏捏：一分钟纯享版',
@@ -710,6 +754,8 @@ const blogEntries = [
 
 // Bilibili cover images, keyed by bvid (files under i0.hdslb.com/bfs/archive/)
 const covers = {
+    BV1Y3yBzsEY3: '7031daa2b1c7d735e0ee7d2d87337a1104dcb235.jpg',
+    BV1wmyWzeE3W: 'da2cafeb9e0193c077ecc7c605db7ad4e9de4e6a.jpg',
     BV1SmWR6AEyr: '3aa95a5d53f4a920a1aae28cfa43910ead1711e4.jpg',
     BV1vJWv6SEFf: 'b1009e5b0b23da626df96de149a01ee6884dc1cf.jpg',
     BV1PoWC64ESE: 'c9a4ad19c3559f62ec868c865c27d89c85460648.jpg',
@@ -1576,6 +1622,117 @@ function hud(ctx, w, h, left, right, color = PAL.ink) {
 }
 
 const SCENES = {
+    /* Four connected fronts expand through a fixed illustrative battlefield. */
+    turf: {
+        draw(ctx, w, h, t, dt, state) {
+            screenBg(ctx, w, h);
+            const cols = 24, rows = 16, colors = [PAL.acid, PAL.cyan, PAL.hot, PAL.violet];
+            const bases = [cols + 1, cols * 2 - 2, cols * (rows - 2) + 1, cols * (rows - 1) - 2];
+            if (!state.frames) {
+                const board = new Array(cols * rows).fill(-1);
+                for (let y = 3; y < rows - 3; y++) {
+                    if (y !== 7 && y !== 10) board[y * cols + 8] = -2;
+                    if (y !== 5 && y !== 9) board[y * cols + 15] = -2;
+                }
+                bases.forEach((cell, owner) => { board[cell] = owner; });
+                state.frames = [board.slice()];
+                const orders = [[1, cols, -1, -cols], [-1, cols, 1, -cols], [1, -cols, -1, cols], [-1, -cols, 1, cols]];
+                const fronts = bases.map(cell => [cell]);
+                // Every claim comes from a same-color neighbor; walls stay impassable.
+                for (let step = 0; step < 100; step++) {
+                    for (let k = 0; k < 4; k++) {
+                        const owner = (k + step) % 4;
+                        for (let claim = 0; claim < 2; claim++) {
+                            const front = fronts[owner];
+                            let target = -1;
+                            for (let j = 0; j < front.length && target < 0; j++) {
+                                const cell = front[owner === 2 ? front.length - 1 - j : j];
+                                for (const offset of orders[owner]) {
+                                    const next = cell + offset;
+                                    if (next < 0 || next >= board.length || Math.abs(next % cols - cell % cols) + Math.abs(Math.floor(next / cols) - Math.floor(cell / cols)) !== 1) continue;
+                                    if (board[next] === -1) { target = next; break; }
+                                }
+                            }
+                            if (target >= 0) { board[target] = owner; front.push(target); }
+                        }
+                    }
+                    state.frames.push(board.slice());
+                }
+            }
+            const cell = Math.min(w * .87 / cols, h * .68 / rows);
+            const x0 = (w - cols * cell) / 2, y0 = (h - rows * cell) / 2 + h * .025;
+            const board = state.frames[Math.min(100, Math.floor((t % 12) * 10))];
+            board.forEach((owner, i) => {
+                ctx.fillStyle = owner === -2 ? PAL.dim2 : owner < 0 ? PAL.dim : colors[owner];
+                ctx.globalAlpha = owner >= 0 ? .8 : 1;
+                ctx.fillRect(x0 + i % cols * cell, y0 + Math.floor(i / cols) * cell, cell - 1, cell - 1);
+            });
+            ctx.globalAlpha = 1;
+            bases.forEach((i, owner) => {
+                const x = x0 + (i % cols + .5) * cell, y = y0 + (Math.floor(i / cols) + .5) * cell;
+                ctx.fillStyle = PAL.bg; ctx.fillRect(x - cell * .3, y - cell * .3, cell * .6, cell * .6);
+                ctx.strokeStyle = colors[owner]; ctx.lineWidth = 1.5;
+                ctx.strokeRect(x - cell * .5, y - cell * .5, cell, cell);
+            });
+            [6 * cols + 5, 8 * cols + 12, 9 * cols + 19].forEach(i => {
+                const x = x0 + (i % cols + .5) * cell, y = y0 + (Math.floor(i / cols) + .5) * cell;
+                ctx.fillStyle = PAL.sun; ctx.beginPath();
+                ctx.moveTo(x, y - cell * .35); ctx.lineTo(x + cell * .3, y);
+                ctx.lineTo(x, y + cell * .35); ctx.lineTo(x - cell * .3, y); ctx.closePath(); ctx.fill();
+            });
+            hud(ctx, w, h, 'TURF WARS', '4 ALGORITHMS');
+            txt(ctx, 'BFS / DIJKSTRA / DFS / GREEDY', w / 2, h - 12, Math.max(8, h * .035), PAL.ink, { align: 'center' });
+        }
+    },
+
+    /* The lead frog plays a phrase, then the other frog repeats it. */
+    frog: {
+        draw(ctx, w, h, t) {
+            screenBg(ctx, w, h);
+            const u = Math.min(w, h), phase = t % 5.6, pondY = h * .73;
+            ctx.fillStyle = '#12353b'; ctx.beginPath();
+            ctx.ellipse(w / 2, h * .79, w * .44, h * .18, 0, 0, Math.PI * 2); ctx.fill();
+            const notes = [.2, .85, 1.65];
+            for (let side = 0; side < 2; side++) {
+                const x = w * (side ? .7 : .3);
+                const local = phase - side * 2.6;
+                let hop = 0;
+                notes.forEach(beat => {
+                    const p = (local - beat) / .42;
+                    if (p >= 0 && p <= 1) hop = Math.sin(p * Math.PI);
+                });
+                ctx.strokeStyle = PAL.cyan; ctx.globalAlpha = .3; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.ellipse(x, pondY + u * .035, u * (.21 + hop * .06), u * .055, 0, 0, Math.PI * 2); ctx.stroke();
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = '#437a39'; ctx.beginPath();
+                ctx.ellipse(x, pondY, u * .19, u * .05, 0, .2, Math.PI * 2 - .15);
+                ctx.lineTo(x, pondY); ctx.closePath(); ctx.fill();
+                ctx.save(); ctx.translate(x, pondY - u * .02 - hop * u * .2);
+                ctx.scale(1 - hop * .08, 1 + hop * .12);
+                ctx.fillStyle = side ? PAL.acid : '#70d88d';
+                for (const sign of [-1, 1]) {
+                    ctx.beginPath(); ctx.ellipse(sign * u * .095, -u * .025, u * .055, u * .033, sign * .4, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.beginPath(); ctx.ellipse(0, -u * .09, u * .13, u * .085, 0, 0, Math.PI * 2); ctx.fill();
+                for (const sign of [-1, 1]) {
+                    ctx.beginPath(); ctx.arc(sign * u * .065, -u * .16, u * .042, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = PAL.ink; ctx.beginPath(); ctx.arc(sign * u * .065, -u * .165, u * .027, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = PAL.bg; ctx.beginPath(); ctx.arc(sign * u * .065, -u * .165, u * .012, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = side ? PAL.acid : '#70d88d';
+                }
+                ctx.strokeStyle = PAL.bg; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(0, -u * .11, u * .045, .15, Math.PI - .15); ctx.stroke();
+                ctx.restore();
+                txt(ctx, side ? 'YOUR TURN' : 'LISTEN', x, h * .37, Math.max(9, h * .04), (phase < 2.6) === (side === 0) ? PAL.acid : PAL.dim2, { align: 'center' });
+                notes.forEach((beat, i) => {
+                    ctx.fillStyle = local >= beat && local < beat + .42 ? PAL.sun : PAL.dim2;
+                    ctx.beginPath(); ctx.arc(x + (i - 1) * u * .055, h * .88, u * .012, 0, Math.PI * 2); ctx.fill();
+                });
+            }
+            hud(ctx, w, h, 'LEAP FROG', 'KEEP THE BEAT');
+        }
+    },
+
     /* 火柴人向前冲 — joint-driven stride on a scrolling track */
     runner: {
         draw(ctx, w, h, t) {
