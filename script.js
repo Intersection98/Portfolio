@@ -38,6 +38,19 @@ const games = [
         featured: true
     },
     {
+        title: '快拳郎的格斗道场！',
+        en: "HITMONCHAN'S FIGHTING DOJO",
+        genre: 'casual',
+        genreLabel: '宝可梦节奏音游',
+        desc: '听准强拍挥拳击飞精灵球与进化石，在 BPM 150 的摇滚节拍中打出 5 连击和 6 段必杀，冲击道场排行榜。',
+        facts: ['BPM 150', '5 连击 × 6 段必杀', '排行榜与徽章'],
+        url: 'https://www.bilibili.com/toy/HitmonchansFightingDojo/index.html',
+        cta: '进入道场',
+        scene: 'dojo',
+        accent: 'var(--sun)',
+        isNew: true
+    },
+    {
         title: '小跳蛙！',
         en: 'LEAP FROG',
         genre: 'casual',
@@ -306,6 +319,15 @@ const vibeCodingProjects = [
 // Portfolio Projects
 const portfolioProjects = [
     // 游戏设计与开发
+    {
+        id: 'p30',
+        title: '节奏天国但是宝可梦',
+        description: '以《节奏天国》空手道为灵感的宝可梦主题音游：听准强拍击飞精灵球和进化石，以完美连击冲击排行榜并解锁道场海报。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117687539734599&bvid=BV1SN14zXEc4&cid=43965481441&p=1',
+        tags: ['Rhythm Game', 'Pokemon', 'BilibiliToy'],
+        category: 'game-design',
+        date: '2026-11-27'
+    },
     {
         id: 'p29',
         title: '我把小跳蛙做成了节奏音游',
@@ -754,6 +776,7 @@ const blogEntries = [
 
 // Bilibili cover images, keyed by bvid (files under i0.hdslb.com/bfs/archive/)
 const covers = {
+    BV1SN14zXEc4: '8737a2b1498d09f7237c09147c3d8e8c840db829.jpg',
     BV1Y3yBzsEY3: '7031daa2b1c7d735e0ee7d2d87337a1104dcb235.jpg',
     BV1wmyWzeE3W: 'da2cafeb9e0193c077ecc7c605db7ad4e9de4e6a.jpg',
     BV1SmWR6AEyr: '3aa95a5d53f4a920a1aae28cfa43910ead1711e4.jpg',
@@ -1622,6 +1645,95 @@ function hud(ctx, w, h, left, right, color = PAL.ink) {
 }
 
 const SCENES = {
+    /* Rhythm Heaven-style dojo: targets arrive on a 150 BPM pulse. */
+    dojo: {
+        draw(ctx, w, h, t) {
+            screenBg(ctx, w, h);
+            const u = Math.min(w, h), beat = .4, count = Math.floor(t / beat);
+            const phase = (t % beat) / beat, hit = ease(seg(phase, .68, .86)) * (1 - ease(seg(phase, .86, 1)));
+            const floorY = h * .76, fighterX = w * .28, targetX = w * .37;
+
+            ctx.fillStyle = '#24172a';
+            ctx.fillRect(0, h * .22, w, floorY - h * .22);
+            ctx.strokeStyle = PAL.dim2; ctx.lineWidth = 1;
+            for (let y = h * .32; y < floorY; y += u * .11) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+            ctx.fillStyle = '#3b2636';
+            ctx.fillRect(0, floorY, w, h - floorY);
+            ctx.strokeStyle = '#795036';
+            for (let x = -(t * 16 % (u * .18)); x < w; x += u * .18) {
+                ctx.beginPath(); ctx.moveTo(x, floorY); ctx.lineTo(x + u * .12, h); ctx.stroke();
+            }
+
+            ctx.fillStyle = PAL.sun;
+            ctx.fillRect(w * .47, h * .26, w * .08, h * .34);
+            txt(ctx, 'DOJO', w * .51, h * .43, Math.max(9, u * .04), PAL.bg, {
+                align: 'center', base: 'middle'
+            });
+
+            const targetColors = [PAL.ink, PAL.cyan, PAL.sun, PAL.hot, PAL.violet, PAL.pink];
+            const target = targetColors[count % targetColors.length];
+            const travel = ease(seg(phase, 0, .76));
+            const ballX = lerp(w * .9, targetX, travel);
+            const ballY = h * .5 + Math.sin(travel * Math.PI) * -u * .08;
+            const burst = ease(seg(phase, .8, 1));
+            ctx.save();
+            ctx.translate(ballX + burst * u * .16, ballY - burst * u * .06);
+            ctx.rotate(travel * Math.PI * 2 + burst * 1.2);
+            ctx.globalAlpha = 1 - burst;
+            ctx.fillStyle = target; ctx.strokeStyle = PAL.bg; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(0, 0, u * .045, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(-u * .043, 0); ctx.lineTo(u * .043, 0); ctx.stroke();
+            ctx.fillStyle = PAL.bg; ctx.beginPath(); ctx.arc(0, 0, u * .013, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(fighterX, floorY - u * .03);
+            const bob = Math.sin(t / beat * Math.PI * 2) * u * .008;
+            ctx.translate(0, bob);
+            ctx.strokeStyle = '#b58b56'; ctx.fillStyle = '#a97948'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, -u * .31, u * .075, u * .09, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#7c5437';
+            ctx.beginPath();
+            ctx.moveTo(-u * .09, -u * .23); ctx.lineTo(u * .075, -u * .24);
+            ctx.lineTo(u * .11, -u * .08); ctx.lineTo(-u * .1, -u * .08); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.lineCap = 'round'; ctx.lineWidth = u * .034;
+            ctx.strokeStyle = '#7c5437';
+            ctx.beginPath(); ctx.moveTo(-u * .04, -u * .09); ctx.lineTo(-u * .095, u * .025); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(u * .045, -u * .09); ctx.lineTo(u * .11, u * .025); ctx.stroke();
+            ctx.strokeStyle = '#d94844';
+            ctx.beginPath(); ctx.moveTo(u * .04, -u * .18); ctx.lineTo(u * (.1 + hit * .45), -u * .25); ctx.stroke();
+            ctx.fillStyle = '#e34d48'; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(u * (.11 + hit * .45), -u * .25, u * .047, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(-u * .11, -u * .22, u * .047, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.restore();
+
+            if (burst > .05) {
+                ctx.strokeStyle = PAL.sun; ctx.lineWidth = 2;
+                for (let i = 0; i < 8; i++) {
+                    const a = i * Math.PI / 4, r = u * (.055 + burst * .08);
+                    ctx.beginPath();
+                    ctx.moveTo(targetX + Math.cos(a) * r, ballY + Math.sin(a) * r);
+                    ctx.lineTo(targetX + Math.cos(a) * (r + u * .055), ballY + Math.sin(a) * (r + u * .055));
+                    ctx.stroke();
+                }
+            }
+
+            const combo = count % 11 < 5 ? `${count % 5 + 1} HIT` : `${count % 6 + 1} RUSH`;
+            txt(ctx, combo, w * .73, h * .35, Math.max(10, u * .055), burst > .05 ? PAL.sun : PAL.dim2, {
+                align: 'center'
+            });
+            const pulse = .45 + Math.sin(t / beat * Math.PI * 2) * .35;
+            ctx.globalAlpha = pulse; ctx.fillStyle = PAL.acid;
+            ctx.fillRect(w * .63, h * .4, w * .2, 3);
+            ctx.globalAlpha = 1;
+            hud(ctx, w, h, '', 'BPM 150');
+            txt(ctx, 'PUNCH ON THE BEAT', w / 2, h - 12, Math.max(8, h * .035), PAL.ink, { align: 'center' });
+        }
+    },
+
     /* Four connected fronts expand through a fixed illustrative battlefield. */
     turf: {
         draw(ctx, w, h, t, dt, state) {
