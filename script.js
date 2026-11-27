@@ -197,7 +197,7 @@ const games = [
         genreLabel: '对话解谜',
         desc: '扮演无所不知的大模型，回应逐步升级的刁钻问题。在对话的前后规则中寻找破局方式。',
         facts: ['对话式','解谜', 'LLM'],
-        url: 'https://intersection98.github.io/Do-not-ask-LLM/',
+        url: 'https://www.bilibili.com/toy/DoNotAskLLM/index.html',
         cta: '开始游戏',
         scene: 'chat',
         accent: 'var(--acid)'
@@ -209,7 +209,7 @@ const games = [
         genreLabel: 'CAPTCHA 解谜',
         desc: '以 CAPTCHA 为灵感的八关解谜。观察验证机制、识别规则漏洞，证明你是真正的人类。',
         facts: ['8 关', '验证码'],
-        url: 'https://intersection98.github.io/CAPTCHA_Game/',
+        url: 'https://www.bilibili.com/toy/CAPTCHAGAME/index.html',
         cta: '开始测试',
         scene: 'captcha',
         accent: 'var(--cyan)'
@@ -233,7 +233,7 @@ const games = [
         genreLabel: '抽象棋',
         desc: '基于 Connections 与 Bridg-It 改编，加入后手补偿机制，支持双人热座与电脑对战。',
         facts: ['双人热座', '人机对战'],
-        url: 'https://intersection98.github.io/CONNECTIONS/',
+        url: 'https://www.bilibili.com/toy/connectchess/index.html',
         cta: '开始对弈',
         scene: 'bridgit',
         accent: 'var(--hot)'
