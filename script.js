@@ -38,12 +38,54 @@ const games = [
         featured: true
     },
     {
+        title: '捏你的崽',
+        en: 'OC STICKER STUDIO',
+        genre: 'creative',
+        genreLabel: 'OC 换装 × 表情包',
+        desc: '捏一个专属二次元 OC，自由搭配发型、穿搭和配饰。叠加动态动作、背景与花字，导出图片、GIF 或视频。',
+        facts: ['OC 换装', '动态表情', 'GIF 导出'],
+        url: 'https://www.bilibili.com/toy/neinidezai/index.html',
+        cta: '捏个崽',
+        scene: 'oc',
+        accent: 'var(--pink)',
+        isNew: true
+    },
+    {
+        title: '分形噪波的游戏厅',
+        en: 'FRACTAL NOISE ARCADE',
+        genre: 'casual',
+        genreLabel: '游戏合集 × 硬币收藏',
+        desc: '解谜、音游、策略与脑洞游戏，点开即玩。收集成就硬币、挑战排行榜，再和机器人聊聊。',
+        facts: ['游戏合集', '成就收藏', '排行榜'],
+        url: 'https://www.bilibili.com/toy/fractalnoisearcade/index.html',
+        cta: '进入游戏厅',
+        scene: 'arcade',
+        accent: 'var(--sun)',
+        isNew: true,
+        isHub: true,
+        hideFromCabinet: true
+    },
+    {
+        title: '人类文明显微镜',
+        en: 'CIVILIZATION ATLAS',
+        genre: 'casual',
+        genreLabel: '互动文明图鉴',
+        desc: '从钻木取火到人工智能，把人类万年文明装进 100 个切片。滑动切换展品，点开细看，或在图鉴里按类别寻找。',
+        facts: ['100 个文明切片', '互动展品', '可搜索图鉴'],
+        url: 'https://www.bilibili.com/toy/CivilizationAtlas/index.html',
+        cta: '打开显微镜',
+        scene: 'atlas',
+        accent: 'var(--sun)',
+        isNew: true,
+        hideFromCabinet: true
+    },
+    {
         title: '快拳郎的格斗道场！',
         en: "HITMONCHAN'S FIGHTING DOJO",
-        genre: 'casual',
+        genre: 'rhythm',
         genreLabel: '宝可梦节奏音游',
         desc: '听准强拍挥拳击飞精灵球与进化石，在 BPM 150 的摇滚节拍中打出 5 连击和 6 段必杀，冲击道场排行榜。',
-        facts: ['BPM 150', '5 连击 × 6 段必杀', '排行榜与徽章'],
+        facts: ['宝可梦', '节奏天国'],
         url: 'https://www.bilibili.com/toy/HitmonchansFightingDojo/index.html',
         cta: '进入道场',
         scene: 'dojo',
@@ -53,10 +95,10 @@ const games = [
     {
         title: '小跳蛙！',
         en: 'LEAP FROG',
-        genre: 'casual',
+        genre: 'rhythm',
         genreLabel: '节奏模仿音游',
         desc: '左边的青蛙先跳，右边的青蛙跟上。听清节奏，点击屏幕或按空格复现跳跃，跟着《小跳蛙》一起演出。',
-        facts: ['节奏模仿', '单键操作', '池塘演出'],
+        facts: ['小跳蛙', '节奏天国'],
         url: 'https://www.bilibili.com/toy/leapfog/index.html',
         cta: '一起跳',
         scene: 'frog',
@@ -318,6 +360,42 @@ const vibeCodingProjects = [
 
 // Portfolio Projects
 const portfolioProjects = [
+    {
+        id: 'p34',
+        title: '【PV】捏你的崽·OC表情包生成器',
+        description: '30 秒捏出专属二次元 OC：搭配发型、穿搭和配饰，叠加动态动作、背景与花字，一键导出高清 GIF 表情包。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117716077910023&bvid=BV1SR1kzvExQ&cid=44101666133&p=1',
+        tags: ['OC 换装', '表情包', 'BilibiliToy'],
+        category: 'creative-tools',
+        date: '2026-12-02'
+    },
+    {
+        id: 'p33',
+        title: '我把这一年来做的18个游戏放进了这个toy：分形噪波游戏厅',
+        description: '把一年做的 18 款游戏与互动工具装进 Toy 游戏厅，加入 50 个成就，并聊聊这一年的创作经历与游戏设计思路。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117700038760876&bvid=BV1s41yzaExH&cid=44033313533&p=1',
+        tags: ['分形噪波游戏厅', '游戏设计', 'BilibiliToy'],
+        category: 'game-design',
+        date: '2026-11-30'
+    },
+    {
+        id: 'p32',
+        title: '让AI玩了我做的⚡️火柴人向前冲⚡️127206次，结果....',
+        description: '让 AI 挑战《火柴人向前冲》127206 次，以各种离谱跑姿跑出 3.867 秒的成绩。你的跑姿能比 AI 更快吗？',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117699367673591&bvid=BV1KP11zTEoK&cid=44024664012&p=1',
+        tags: ['火柴人向前冲', 'AI', 'BilibiliToy'],
+        category: 'game-design',
+        date: '2026-11-29'
+    },
+    {
+        id: 'p31',
+        title: '我把人类万年文明，做成了100个切片',
+        description: '《人类文明显微镜》作品视频：从钻木取火到人工智能，一览 100 个可交互的文明切片。',
+        iframeSrc: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?isOutside=true&aid=117692623231594&bvid=BV1QH1NzaEqf&cid=43989272375&p=1',
+        tags: ['文明图鉴', '交互可视化', 'BilibiliToy'],
+        category: 'creative-tools',
+        date: '2026-11-28'
+    },
     // 游戏设计与开发
     {
         id: 'p30',
@@ -776,6 +854,10 @@ const blogEntries = [
 
 // Bilibili cover images, keyed by bvid (files under i0.hdslb.com/bfs/archive/)
 const covers = {
+    BV1SR1kzvExQ: 'e8898a5abe659b92e8bfe9149d2d8cda4820d26b.jpg',
+    BV1s41yzaExH: 'c49a86eb9984ccb99a2807330915aa11684eb079.jpg',
+    BV1KP11zTEoK: '11f4a94597dc1a5880022f77044e023a008b8432.jpg',
+    BV1QH1NzaEqf: '32381379c37ee1b8125b0a64f80ba62f557c7627.jpg',
     BV1SN14zXEc4: '8737a2b1498d09f7237c09147c3d8e8c840db829.jpg',
     BV1Y3yBzsEY3: '7031daa2b1c7d735e0ee7d2d87337a1104dcb235.jpg',
     BV1wmyWzeE3W: 'da2cafeb9e0193c077ecc7c605db7ad4e9de4e6a.jpg',
@@ -1645,6 +1727,258 @@ function hud(ctx, w, h, left, right, color = PAL.ink) {
 }
 
 const SCENES = {
+    oc: {
+        draw(ctx, w, h, t) {
+            screenBg(ctx, w, h);
+            const u = Math.min(w / 280, h / 180);
+            const looks = [
+                { hair: '#6b355b', coat: '#f493ad', light: '#ffd9e4' },
+                { hair: '#31364f', coat: '#ebad63', light: '#ffe4ba' },
+                { hair: '#b78150', coat: '#9294df', light: '#dfdcff' }
+            ];
+            const cycle = REDUCED ? 0 : Math.floor(t / 3.6) % looks.length;
+            const look = looks[cycle], wink = !REDUCED && t % 2.8 > 2.57;
+            ctx.save();
+            ctx.translate(w / 2, h * .54);
+            ctx.scale(u, u);
+            const backdrop = ctx.createLinearGradient(-90, -55, 70, 61);
+            backdrop.addColorStop(0, '#382235'); backdrop.addColorStop(1, '#272131');
+            rr(ctx, -94, -57, 155, 119, 12);
+            ctx.fillStyle = backdrop; ctx.fill();
+            ctx.strokeStyle = '#775363'; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = '#ffd4aa25';
+            for (let y = -46; y < 55; y += 11) {
+                for (let x = -83; x < 50; x += 11) {
+                    ctx.beginPath(); ctx.arc(x, y, 1, 0, Math.PI * 2); ctx.fill();
+                }
+            }
+            ctx.save(); ctx.translate(-16, 3);
+            ctx.lineJoin = ctx.lineCap = 'round';
+            const ellipse = (x, y, rx, ry, color) => {
+                ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+                ctx.fillStyle = color; ctx.fill();
+            };
+            const limb = (points, color, width) => {
+                ctx.strokeStyle = color; ctx.lineWidth = width;
+                ctx.beginPath(); points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+                ctx.stroke();
+            };
+            ellipse(0, 46, 24, 3, '#110f183d');
+            ellipse(-19, -19, 10, 26, look.hair);
+            ellipse(19, -19, 10, 26, look.hair);
+            limb([[-7, 27], [-8, 39]], '#ffe0c9', 6);
+            limb([[7, 27], [8, 39]], '#ffe0c9', 6);
+            ellipse(-9, 41, 8, 4, '#eee3d9');
+            ellipse(9, 41, 8, 4, '#eee3d9');
+            ctx.beginPath(); ctx.moveTo(-12, 8); ctx.lineTo(12, 8);
+            ctx.lineTo(17, 30); ctx.quadraticCurveTo(0, 36, -17, 30); ctx.closePath();
+            ctx.fillStyle = look.coat; ctx.fill();
+            ctx.strokeStyle = '#241b2b'; ctx.lineWidth = 1.5; ctx.stroke();
+            limb([[0, 10], [0, 29]], look.light, 2);
+            ellipse(0, 17, 1.3, 1.3, '#fff4df');
+            ellipse(0, 24, 1.3, 1.3, '#fff4df');
+            limb([[-11, 10], [-22, 21], [-20, 27]], look.coat, 8);
+            ellipse(-20, 29, 3.8, 4, '#ffe0c9');
+            const wave = REDUCED ? 0 : Math.sin(t * 4.2) * 3;
+            limb([[11, 10], [23, 5], [26 + wave, -7]], look.coat, 8);
+            ellipse(27 + wave, -11, 4, 5.5, '#ffe0c9');
+            limb([[-5, -1], [5, -1]], '#ffe0c9', 7);
+            ellipse(0, -29, 24, 24, look.hair);
+            ellipse(0, -23, 20, 21, '#ffe0c9');
+            ctx.beginPath(); ctx.moveTo(-22, -25);
+            ctx.bezierCurveTo(-23, -54, 22, -55, 22, -26);
+            ctx.lineTo(14, -32); ctx.lineTo(8, -25); ctx.lineTo(4, -35);
+            ctx.lineTo(-4, -28); ctx.lineTo(-9, -35); ctx.lineTo(-17, -26); ctx.closePath();
+            ctx.fillStyle = look.hair; ctx.fill();
+            limb([[-16, -40], [-9, -44], [-2, -44]], '#ffffff26', 2);
+            ctx.strokeStyle = '#3b2334'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(-12, -24); ctx.quadraticCurveTo(-8, -26, -4, -24); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(4, -24); ctx.quadraticCurveTo(8, -26, 12, -24); ctx.stroke();
+            ellipse(-8, -19, 3, 4.5, '#3b2334');
+            ellipse(-7.2, -20.8, 1, 1.4, '#fff9ed');
+            if (wink) {
+                limb([[5, -19], [8, -17.5], [11, -19]], '#3b2334', 1.8);
+            } else {
+                ellipse(8, -19, 3, 4.5, '#3b2334');
+                ellipse(8.8, -20.8, 1, 1.4, '#fff9ed');
+            }
+            ellipse(-13, -13, 4, 2, '#ef9caa66');
+            ellipse(13, -13, 4, 2, '#ef9caa66');
+            ctx.beginPath(); ctx.moveTo(-3, -11); ctx.quadraticCurveTo(0, -7, 3, -11); ctx.stroke();
+            limb([[13, -36], [20, -39]], look.light, 3);
+            ctx.restore();
+            looks.forEach((option, i) => {
+                const y = -43 + i * 35;
+                rr(ctx, 72, y, 26, 26, 6);
+                ctx.fillStyle = i === cycle ? option.light : '#292333'; ctx.fill();
+                ctx.strokeStyle = i === cycle ? option.coat : '#645369'; ctx.lineWidth = 1.2; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(79, y + 7); ctx.lineTo(75, y + 12);
+                ctx.lineTo(78, y + 15); ctx.lineTo(80, y + 13); ctx.lineTo(80, y + 20);
+                ctx.lineTo(90, y + 20); ctx.lineTo(90, y + 13); ctx.lineTo(92, y + 15);
+                ctx.lineTo(95, y + 12); ctx.lineTo(91, y + 7); ctx.closePath();
+                ctx.fillStyle = option.coat; ctx.fill();
+            });
+            ctx.restore();
+            hud(ctx, w, h, '', 'OC → GIF', PAL.pink);
+        }
+    },
+    arcade: {
+        draw(ctx, w, h, t, dt, state = {}) {
+            screenBg(ctx, w, h);
+            const options = games.filter(game => !game.isHub && SCENES[game.scene]);
+            if (!options.length) return;
+            const duration = 8, cycle = Math.floor(t / duration), elapsed = t % duration;
+            const game = options[cycle % options.length];
+            const changed = state.cycle !== cycle;
+            if (changed) {
+                state.cycle = cycle;
+                state.gameState = {};
+            }
+            state.activeScene = game.scene;
+            if (!state.frame) {
+                state.frame = new Image();
+                state.frame.onload = () => {
+                    const view = sceneByCanvas.get(ctx.canvas);
+                    if (view?.state === state) view.render(0);
+                };
+                state.frame.src = 'assets/arcade-icon.svg';
+            }
+            const top = Math.max(28, h * .12), bottom = Math.max(30, h * .13);
+            const size = Math.min(w * .92, (h - top - bottom) / .88);
+            if (size <= 0 || !state.frame.complete || !state.frame.naturalWidth) return;
+            const scale = size / 1024, x = (w - size) / 2, y = top - 80 * scale;
+            ctx.drawImage(state.frame, x, y, size, size);
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+            rr(ctx, 221, 257, 498, 344, 12); ctx.clip();
+            // Keep the original joystick in front of the moving screen.
+            const mask = new Path2D();
+            mask.rect(0, 0, 1024, 1024);
+            mask.moveTo(330, 592);
+            mask.arc(292, 592, 38, 0, Math.PI * 2);
+            ctx.clip(mask, 'evenodd');
+            ctx.translate(221, 257);
+            try {
+                SCENES[game.scene].draw(ctx, 498, 344, elapsed, changed ? 0 : dt, state.gameState, 0);
+            } finally {
+                ctx.restore();
+            }
+            txt(ctx, game.title, w / 2, h - bottom / 2, Math.min(13, w * .043), PAL.ink, { font: 'cn', align: 'center', base: 'middle' });
+            const start = (w - 66) / 2, trackY = h - 5;
+            ctx.fillStyle = PAL.dim; ctx.fillRect(start, trackY, 66, 2);
+            ctx.fillStyle = PAL.sun;
+            ctx.fillRect(start, trackY, 66 * elapsed / duration, 2);
+            txt(ctx, 'FRACTAL ARCADE', w * .56, top / 2, Math.min(11, w * .034), PAL.sun, { align: 'center', base: 'middle' });
+            txt(ctx, `${cycle % options.length + 1}/${options.length}`, w - 14, top / 2, Math.min(11, w * .034), PAL.sun, { align: 'right', base: 'middle' });
+        }
+    },
+    atlas: {
+        draw(ctx, w, h, t) {
+            const scale = Math.min(w / 250, h / 180);
+            const cx = w / 2, cy = h * .53;
+            const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 115 * scale);
+            glow.addColorStop(0, '#392718');
+            glow.addColorStop(.65, '#1e1712');
+            glow.addColorStop(1, '#12100f');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(scale, scale);
+            ctx.strokeStyle = '#6c5131';
+            ctx.lineWidth = 1;
+            rr(ctx, -113, -49, 226, 98, 5);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(-110, 0); ctx.lineTo(-68, 0);
+            ctx.moveTo(68, 0); ctx.lineTo(110, 0);
+            ctx.stroke();
+            for (let i = 0; i < 48; i++) {
+                const a = i * Math.PI / 24;
+                const major = i % 4 === 0;
+                ctx.strokeStyle = major ? '#af8550' : '#604627';
+                ctx.beginPath();
+                ctx.moveTo((major ? 55 : 58) * Math.cos(a), (major ? 55 : 58) * Math.sin(a));
+                ctx.lineTo(62 * Math.cos(a), 62 * Math.sin(a));
+                ctx.stroke();
+            }
+
+            ctx.beginPath(); ctx.arc(0, 0, 47, 0, Math.PI * 2);
+            ctx.fillStyle = '#1a1410'; ctx.fill();
+            ctx.strokeStyle = '#b18b59'; ctx.stroke();
+            ctx.save();
+            ctx.clip();
+            ctx.fillStyle = '#dcb97a22';
+            for (let y = -40; y <= 40; y += 8) {
+                for (let x = -40; x <= 40; x += 8) ctx.fillRect(x, y, 1, 1);
+            }
+            const scan = (REDUCED ? 0 : Math.sin(t * .95)) * 37;
+            const beam = ctx.createLinearGradient(0, scan - 9, 0, scan + 2);
+            beam.addColorStop(0, '#f2ca7b00');
+            beam.addColorStop(.9, '#f2ca7b33');
+            beam.addColorStop(1, '#f2ca7b00');
+            ctx.fillStyle = beam; ctx.fillRect(-47, scan - 9, 94, 11);
+            ctx.restore();
+
+            // Slice 088: a pixel runner, a platform and a collectible.
+            rr(ctx, -33, -27, 66, 49, 3);
+            ctx.fillStyle = '#211912'; ctx.fill();
+            ctx.strokeStyle = '#9e7d50'; ctx.stroke();
+            ctx.fillStyle = '#d9bc8520';
+            for (let y = -21; y <= 11; y += 8) {
+                for (let x = -27; x <= 27; x += 6) ctx.fillRect(x, y, 1, 1);
+            }
+            ctx.fillStyle = '#5b4327'; ctx.fillRect(-29, 15, 58, 4);
+            ctx.fillStyle = '#c79c61'; ctx.fillRect(-29, 15, 58, 1);
+            ctx.fillStyle = '#6f4e29'; ctx.fillRect(0, 3, 21, 5);
+            ctx.fillStyle = '#d5aa6d'; ctx.fillRect(0, 3, 21, 1);
+            ctx.fillStyle = '#a27945';
+            for (let x = 3; x < 20; x += 4) ctx.fillRect(x, 6, 2, 1);
+
+            const phase = REDUCED ? .29 : (t / 3.8 + .29) % 1;
+            const jump = seg(phase, .16, .48);
+            const drop = seg(phase, .72, .9);
+            const x = -23 + 12 * seg(phase, 0, .16) + 20 * jump + 17 * seg(phase, .48, .72) + drop;
+            const y = 15 - 12 * jump - 17 * 4 * jump * (1 - jump) + 12 * drop * drop;
+            const collect = seg(phase, .55, .68);
+            ctx.save();
+            ctx.translate(15, -9);
+            ctx.rotate(Math.PI / 4);
+            ctx.strokeStyle = '#d5a564'; ctx.lineWidth = .75;
+            ctx.globalAlpha = 1 - collect;
+            ctx.strokeRect(-4, -4, 8, 8);
+            ctx.fillStyle = '#ffdda0'; ctx.fillRect(-2, -2, 4, 4);
+            ctx.restore();
+            if (collect > 0 && collect < 1) {
+                ctx.beginPath();
+                ctx.arc(15, -9, 4 + 7 * collect, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(255,221,160,${1 - collect})`;
+                ctx.stroke();
+            }
+
+            ctx.save();
+            ctx.translate(Math.round(x), Math.round(y));
+            ctx.globalAlpha = 1 - seg(phase, .91, 1);
+            ctx.fillStyle = '#ffe2ad'; ctx.fillRect(-3, -12, 6, 7);
+            ctx.fillRect(-5, -9, 10, 6);
+            ctx.fillStyle = '#211912'; ctx.fillRect(1, -10, 2, 2);
+            ctx.fillStyle = '#dbac70';
+            ctx.fillRect(-4, -3, 3, 3); ctx.fillRect(1, -3, 3, 3);
+            ctx.restore();
+
+            ctx.fillStyle = '#a68053';
+            ctx.fillRect(-23, 29, 10, 3); ctx.fillRect(-19.5, 25.5, 3, 10);
+            ctx.fillStyle = phase >= .16 && phase < .28 ? '#ffe2ad' : '#a68053';
+            rr(ctx, 8, 29, 5, 4, 1); ctx.fill();
+            ctx.fillStyle = '#a68053';
+            rr(ctx, 16, 26, 5, 4, 1); ctx.fill();
+            ctx.restore();
+
+            hud(ctx, w, h, '', '088 / 100', '#dfba80');
+        }
+    },
     /* Rhythm Heaven-style dojo: targets arrive on a 150 BPM pulse. */
     dojo: {
         draw(ctx, w, h, t) {
@@ -1849,35 +2183,65 @@ const SCENES = {
     runner: {
         draw(ctx, w, h, t) {
             screenBg(ctx, w, h);
-            const u = Math.min(w, h), ground = h * .76, phase = t * 5;
+            const u = Math.min(w, h), ground = h * .76;
+            const cycle = .88, contact = .45, reach = u * .13;
+            const phase = (t / cycle + .18) % 1;
+            const speed = reach * 2 / (cycle * contact);
+            const stripeGap = u * .36;
             ctx.strokeStyle = PAL.dim2; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(0, ground); ctx.lineTo(w, ground); ctx.stroke();
             ctx.fillStyle = PAL.sun;
-            for (let x = -(t * 45 % 70); x < w; x += 70) ctx.fillRect(x, ground + 10, 24, 3);
-            const hip = [w * .45, ground - u * .24 + Math.sin(phase * 2) * u * .015];
-            const shoulder = [hip[0] + u * .035, hip[1] - u * .19];
-            const joint = (point, angle, length) => [
-                point[0] + Math.sin(angle) * length, point[1] + Math.cos(angle) * length
-            ];
+            for (let x = -(t * speed % stripeGap); x < w; x += stripeGap) {
+                ctx.fillRect(x, ground + u * .055, u * .12, Math.max(2, u * .012));
+            }
+            const hip = [w * .45, ground - u * (.255 - .014 * Math.cos((phase - .18) * 4 * Math.PI))];
+            const shoulder = [hip[0] + u * .067, hip[1] - u * .184];
+            const head = [shoulder[0] + u * .031, shoulder[1] - u * .072];
+            const joint = (a, b, upper, lower, bend) => {
+                const dx = b[0] - a[0], dy = b[1] - a[1];
+                const distance = Math.hypot(dx, dy);
+                const along = (distance * distance + upper * upper - lower * lower) / (2 * distance);
+                const offset = bend * Math.sqrt(Math.max(0, upper * upper - along * along));
+                return [a[0] + (dx * along + dy * offset) / distance,
+                    a[1] + (dy * along - dx * offset) / distance];
+            };
+            ctx.save();
             ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = u * .026;
             const bone = (a, b, color) => {
                 ctx.strokeStyle = color; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
             };
             for (const side of [-1, 1]) {
-                const swing = Math.sin(phase + (side < 0 ? Math.PI : 0));
-                const knee = joint(hip, swing * .65, u * .14);
-                const foot = joint(knee, swing * .35 - .35, u * .13);
-                foot[1] = Math.min(ground - 2, foot[1]);
-                const elbow = joint(shoulder, -swing * .8, u * .1);
-                const hand = joint(elbow, -.8 - swing * .5, u * .09);
-                bone(hip, knee, side < 0 ? PAL.dim2 : PAL.hot);
-                bone(knee, foot, side < 0 ? PAL.dim2 : PAL.hot);
-                bone(shoulder, elbow, side < 0 ? PAL.dim2 : PAL.ink);
-                bone(elbow, hand, side < 0 ? PAL.dim2 : PAL.ink);
+                const p = (phase + (side < 0 ? .5 : 0)) % 1;
+                const recovery = seg(p, contact, 1);
+                // During contact the foot travels with the track; it only swings forward in the air.
+                const step = p < contact
+                    ? reach * (1 - 2 * p / contact)
+                    : reach * (2 * recovery - 1 - Math.sin(recovery * 2 * Math.PI) / (contact * Math.PI));
+                const lift = u * .134 * Math.sin(recovery * Math.PI) ** 1.6;
+                const sole = [hip[0] + step, ground - u * .013 - lift];
+                const ankle = [sole[0], sole[1] - u * .025];
+                const toe = [sole[0] + u * .047, sole[1]];
+                const knee = joint(hip, ankle, u * .145, u * .147, 1);
+                const pump = -Math.cos(p * 2 * Math.PI);
+                const hand = [shoulder[0] + u * (.048 + pump * .125), shoulder[1] + u * (.095 - pump * .04)];
+                const elbow = joint(shoulder, hand, u * .105, u * .092, -1);
+                const legColor = side < 0 ? '#9e4d42' : PAL.hot;
+                const armColor = side < 0 ? '#807a94' : PAL.ink;
+                bone(hip, knee, legColor);
+                bone(knee, ankle, legColor);
+                bone(ankle, sole, legColor);
+                bone(sole, toe, legColor);
+                bone(shoulder, elbow, armColor);
+                bone(elbow, hand, armColor);
             }
             bone(hip, shoulder, PAL.ink);
+            bone(shoulder, head, PAL.ink);
             ctx.fillStyle = PAL.ink;
-            ctx.beginPath(); ctx.arc(shoulder[0], shoulder[1] - u * .075, u * .045, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(...head, u * .045, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = PAL.bg;
+            ctx.beginPath(); ctx.arc(head[0] + u * .019, head[1] - u * .006,
+                Math.max(1.1, u * .008), 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
             hud(ctx, w, h, 'STICKMAN RUN', 'JOINT CONTROL');
         }
     },
@@ -2293,13 +2657,20 @@ const SCENES = {
             rr(ctx, px + 6, py + 6, G, head - 4, 4); ctx.fill();
             txt(ctx, '选出所有「人类」', px + 14, py + 6 + (head - 4) / 2, tile * .2, PAL.bg, { font: 'cn', base: 'middle', weight: 900 });
 
-            const clickAt = k => .7 + k * .55;
-            const tiles = [];
+            const vbw = tile * 1.1, vbh = foot * .62;
+            const vbx = px + 6 + G - vbw, vby = py + head + G + 6 + (foot - vbh) / 2;
+            const tileOrigin = i => [px + 6 + (i % 3) * tile, py + head + 2 + Math.floor(i / 3) * tile];
+            const tileClicks = humans.map((i, k) => {
+                const [x, y] = tileOrigin(i);
+                return { at: .7 + k * .55, x: x + tile / 2, y: y + tile / 2 };
+            });
+            const verifyClick = { at: .8 + humans.length * .55, x: vbx + vbw / 2, y: vby + vbh / 2 };
+            const clicks = [...tileClicks, verifyClick];
+            const feedbackDelay = .1;
             for (let i = 0; i < 9; i++) {
-                const tx = px + 6 + (i % 3) * tile, ty = py + head + 2 + Math.floor(i / 3) * tile;
-                tiles.push([tx + tile / 2, ty + tile / 2]);
+                const [tx, ty] = tileOrigin(i);
                 const hk = humans.indexOf(i);
-                const sel = hk >= 0 && p > clickAt(hk);
+                const sel = hk >= 0 && p >= tileClicks[hk].at + feedbackDelay;
                 const inset = sel ? tile * .1 : 2;
                 ctx.fillStyle = PAL.dim;
                 ctx.fillRect(tx + inset, ty + inset, tile - inset * 2, tile - inset * 2);
@@ -2329,28 +2700,36 @@ const SCENES = {
                 }
             }
             // verify button
-            const vbw = tile * 1.1, vbh = foot * .62;
-            const vbx = px + 6 + G - vbw, vby = py + head + G + 6 + (foot - vbh) / 2;
-            const tv = clickAt(humans.length) + .1;
-            ctx.fillStyle = p > tv ? PAL.acid : PAL.cyan;
+            ctx.fillStyle = p >= verifyClick.at + feedbackDelay ? PAL.acid : PAL.cyan;
             rr(ctx, vbx, vby, vbw, vbh, 4); ctx.fill();
             txt(ctx, 'VERIFY', vbx + vbw / 2, vby + vbh / 2 + 1, vbh * .42, PAL.bg, { align: 'center', base: 'middle' });
 
-            // cursor path through the human tiles, then to verify
-            const targets = [[w * .85, h * .9], ...humans.map(i => tiles[i]), [vbx + vbw / 2, vby + vbh / 2]];
+            // The pointer reaches each target before pressing it, then stays for the feedback.
             let k = 0;
-            while (k < targets.length - 1 && p > clickAt(k)) k++;
-            const from = targets[Math.max(0, k - 1)] || targets[0], to = targets[k];
-            const f = ease(seg(p, clickAt(k - 1) + .05, clickAt(k) - .05));
-            const cx = lerp(from[0], to[0], k === 0 ? 1 : f), cy = lerp(from[1], to[1], k === 0 ? 1 : f);
-            const s = Math.max(12, tile * .28);
+            while (k < clicks.length && p >= clicks[k].at) k++;
+            const previous = clicks[k - 1], next = clicks[k];
+            const from = previous || { x: w * .85, y: h * .9 };
+            const f = next ? ease(seg(p, previous ? previous.at + .25 : .15, next.at - .085)) : 0;
+            const cx = next ? lerp(from.x, next.x, f) : from.x;
+            const cy = next ? lerp(from.y, next.y, f) : from.y;
+            const clickAge = previous ? p - previous.at : Infinity;
+            if (clickAge < .24) {
+                const ring = clickAge / .24;
+                ctx.save();
+                ctx.globalAlpha = 1 - ring;
+                ctx.strokeStyle = PAL.hot; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(previous.x, previous.y, tile * (.11 + ring * .27), 0, Math.PI * 2); ctx.stroke();
+                ctx.restore();
+            }
+            const press = clickAge < .14 ? Math.sin(clickAge / .14 * Math.PI) : 0;
+            const s = Math.max(12, tile * .28) * (1 - press * .2);
             ctx.fillStyle = PAL.ink; ctx.strokeStyle = PAL.bg; ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + s); ctx.lineTo(cx + s * .28, cy + s * .72);
             ctx.lineTo(cx + s * .7, cy + s * .7); ctx.closePath();
             ctx.fill(); ctx.stroke();
 
-            if (p > tv + .3 && p < T - .2) {
+            if (p >= verifyClick.at + .4 && p < T - .2) {
                 const human = cyc % 2 === 0;
                 const jx = (Math.random() - .5) * (human ? 0 : 6);
                 ctx.fillStyle = 'rgba(12,11,18,.82)';
@@ -2886,7 +3265,7 @@ function followRollingCard(card) {
 }
 
 function rollRandomGame() {
-    const cards = $$('.game-card:not(.hidden)');
+    const cards = $$('.game-card:not(.hidden)').filter(card => !games[+card.dataset.index].isHub);
     if (!cards.length || rollRandomGame.busy) return;
     rollRandomGame.busy = true;
     if (!REDUCED) document.documentElement.classList.add('roll-following');
@@ -2920,10 +3299,10 @@ function rollRandomGame() {
 }
 
 function openRandomStageOneGame() {
-    if (!games.length) return;
-    let options = games;
-    if (games.length > 1 && openRandomStageOneGame.lastURL) {
-        options = games.filter(game => game.url !== openRandomStageOneGame.lastURL);
+    let options = games.filter(game => !game.isHub);
+    if (!options.length) return;
+    if (options.length > 1 && openRandomStageOneGame.lastURL) {
+        options = options.filter(game => game.url !== openRandomStageOneGame.lastURL);
     }
     const game = options[Math.floor(Math.random() * options.length)];
     openRandomStageOneGame.lastURL = game.url;
@@ -2940,22 +3319,23 @@ function initRandomGame() {
    Hero cabinet — cycles through the games
    ============================================ */
 function initCabinet() {
+    const cabinetGames = games.filter(game => !game.hideFromCabinet);
     const screen = $('#cabinetScreen');
     const dots = $('#cabinetDots');
-    const view = new SceneView($('#cabinetCanvas'), games[0].scene);
+    const view = new SceneView($('#cabinetCanvas'), cabinetGames[0].scene);
     let index = 0, timer;
 
-    dots.innerHTML = games.map((g, i) => `<button aria-label="${g.title}" data-i="${i}"></button>`).join('');
+    dots.innerHTML = cabinetGames.map((g, i) => `<button aria-label="${g.title}" data-i="${i}"></button>`).join('');
 
     function show(i) {
-        index = (i + games.length) % games.length;
-        const g = games[index];
+        index = (i + cabinetGames.length) % cabinetGames.length;
+        const g = cabinetGames[index];
         view.setScene(g.scene);
         screen.href = g.url;
         screen.setAttribute('aria-label', `${g.cta}：${g.title}`);
         $('#cabinetTitle').textContent = g.title;
         $('#cabinetGenre').textContent = `${g.genreLabel} · ${g.en}`;
-        $('#cabinetCount').textContent = `${String(index + 1).padStart(2, '0')}/${String(games.length).padStart(2, '0')}`;
+        $('#cabinetCount').textContent = `${String(index + 1).padStart(2, '0')}/${String(cabinetGames.length).padStart(2, '0')}`;
         $$('button', dots).forEach((d, k) => d.classList.toggle('active', k === index));
         screen.classList.remove('switching');
         void screen.offsetWidth;
